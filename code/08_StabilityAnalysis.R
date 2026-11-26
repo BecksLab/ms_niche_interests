@@ -153,7 +153,7 @@ effect_size_plot <- effect_size_summary %>%
   geom_col(position = position_dodge(width = 0.75), width = 0.65) +
   coord_flip() +
   labs(x = "", y = "Partial eta-squared", fill = "") +
-  scale_fill_manual(values = c(col_div[1], col_div[3])) +
+  scale_fill_manual(values = c(col_div[3], col_div[1])) +
   figure_theme +
   theme(legend.position = "top")
 

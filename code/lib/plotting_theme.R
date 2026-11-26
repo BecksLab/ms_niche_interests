@@ -37,12 +37,12 @@ set_theme(figure_theme)
 
 # 1. DISCRETE MODEL COLORS
 model_colours <- c(
-  "ATN"      = "#9CDBD9",
+  "ATN"      = "#2CCCD3",
   "LTM"      = "#002B36",
   "ADBM"     = "#006D75",
   "Random"   = "#FFB81C",
-  "Niche"    = "#E6BCD7",
-  "Cascade"  = "#C085C2",
+  "Niche"    = "#85545b",
+  "Cascade"  = "#DD99A3",
   "MaxEnt"   = "#EA7200"
 )
 
