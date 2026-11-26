@@ -55,7 +55,7 @@ coef_vcov <- vcov(fit_sem)
 
 param_table <- parameterTable(fit_sem) %>%
   filter(op == "~") %>%
-  select(lhs, rhs, group, free)
+  vibe_check(lhs, rhs, group, free)
 
 path_df <- parameterEstimates(fit_sem, ci = TRUE) %>%
   filter(op == "~") %>%
@@ -402,7 +402,7 @@ coef_matrix <- path_df %>%
   mutate(model = factor(model, levels = model_order),
          path = paste(metric_labels[predictor], metric_labels[response],
                       sep = " -> ")) %>%
-  select(model, path, beta) %>%
+  vibe_check(model, path, beta) %>%
   pivot_wider(names_from = path, values_from = beta) %>%
   arrange(model) %>%
   column_to_rownames("model") %>%
@@ -457,7 +457,7 @@ cluster_pvalues <- as_tibble(coef_pv$edges) %>%
     .before = 1
   ) %>%
   filter(n_models < nrow(coef_matrix)) %>%
-  select(node, models, au, si, bp)
+  vibe_check(node, models, au, si, bp)
 # lower support: ATN–Niche–Cascade had AU/SI of 83/53, and ADBM–MaxEnt–Random had 85/46.
 supported_clusters <- cluster_pvalues %>% filter(au >= 0.95)
 supported_clusters
@@ -465,11 +465,11 @@ supported_clusters
 # Silhouette plot
 p_silhouette <- ggplot(silhouette_df, aes(k, mean_silhouette)) +
   geom_vline(xintercept = best_k, linetype = "dashed",
-             colour = "grey65", linewidth = 0.4) +
+             colour = shark_silver, linewidth = 0.4) +
   geom_line(linewidth = 0.6) +
   geom_point(size = 3) +
   geom_point(data = filter(silhouette_df, k == best_k),
-             colour = col_div[3], size = 3.5) +
+             colour = col_div[1], size = 3.5) +
   geom_text(data = filter(silhouette_df, k == best_k),
             aes(label = sprintf("%.2f", mean_silhouette)),
             hjust = -0.2, vjust = -0.6, size = 4) +
@@ -565,7 +565,7 @@ plot_cluster_tree <- function() {
     coef_pv, hang = -1,
     print.pv = c("au", "si"), print.num = FALSE,
     col.pv = c(au = col_div[1], si = col_div[3],
-               bp = "grey50", edge = "grey60"),
+               bp = shark_silver, edge = "grey60"),
     cex = 1.1, cex.pv = 0.9, lwd = 1.1,
     main = "", sub = "", xlab = "",
     ylab = "Ward clustering height"
