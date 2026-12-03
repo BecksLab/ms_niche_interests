@@ -59,17 +59,6 @@ networks}
 \end{figure}
 \efloatseparator
  
-\begin{figure}[H]
-
-{\centering \pandocbounded{\includegraphics[keepaspectratio]{figures/multivariateDistance_aggregate.png}}
-
-}
-
-\caption{words}
-
-\end{figure}
-\efloatseparator
- 
 \begin{figure}
 
 \centering{
