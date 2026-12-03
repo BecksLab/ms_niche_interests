@@ -318,7 +318,7 @@ source à l'océan, Rennes, France%
   \vskip 1em}
 \makeatother
 
-\date{2026-11-26}
+\date{2026-12-03}
 
 \usepackage[nolists,noheads,markers]{endfloat}
 
@@ -434,7 +434,15 @@ network architecture governs the pathways through which energy, biomass,
 and indirect effects propagate through communities (Delmas et al.,
 n.d.), differences in reconstruction may have important consequences for
 ecological dynamics rather than representing alternative but equivalent
-descriptions of the same system.
+descriptions of the same system. Importantly, however, structural
+similarity and dynamical equivalence are not necessarily the same. Food
+web topology describes the presence and arrangement of trophic
+interactions, but does not fully capture their quantitative strengths,
+energetic consequences, or the pathways through which perturbations
+propagate. Consequently, networks that share similar structural
+properties may differ in their ecological functioning and dynamical
+responses (Allesina \& Tang, 2012; Berlow et al., 2004; Tang et al.,
+2014).
 
 At the same time, empirical food webs exhibit surprisingly consistent
 local structural organisation despite large differences in species
@@ -450,7 +458,15 @@ interaction structures that are compatible with persistence while
 filtering those that are not (Stouffer et al., 2007; Stouffer \&
 Bascompte, 2010). Whether this filtering is sufficiently strong to erase
 the structural differences introduced by alternative reconstruction
-frameworks remains unknown.
+frameworks remains unknown. Such filtering may therefore reduce
+differences in realised network topology without necessarily eliminating
+differences in the biological or energetic organisation of trophic
+interactions. In this case, ecological dynamics would constrain the
+structures that persist while retaining some of the consequences of the
+assumptions under which those networks were initially generated. This
+distinction raises the possibility that convergence in network
+architecture may coexist with divergence in ecological functioning and
+stability.
 
 Here, we test whether food web reconstruction frameworks function as
 benign structural templates or whether they fundamentally shape
@@ -458,23 +474,25 @@ ecological inference. We generated food webs using seven models spanning
 structural, statistical, and trait-based philosophies and embedded each
 within an identical bioenergetic simulation framework while controlling
 species pools and dynamical rules. This design allows us to separate the
-effects of network construction from the effects of ecological dynamics
-and ask two questions: (i) do different reconstruction frameworks
+effects of network construction from those of ecological dynamics and
+ask two related questions: (i) do different reconstruction frameworks
 converge towards a common realised network structure under bioenergetic
-dynamics, and (ii) if structural convergence occurs, do predictions of
-biomass equilibrium also converge, or do they retain a signature of the
-original generative model?
-
-\section{Methods}\label{methods}
+dynamics, and (ii) if structural convergence occurs, does it translate
+into convergence in ecological functioning and dynamical stability, or
+do these properties retain a signature of the original generative model?
+By distinguishing structural convergence from dynamical equivalence, we
+assess whether ecological filtering renders alternative reconstruction
+frameworks interchangeable or whether their underlying assumptions
+remain consequential for ecological inference. \# Methods
 
 \subsection{Network generation}\label{network-generation}
 
-We generated food webs using six established generative models, spanning
-structural (Niche, Cascade, Random, MaxEnt) and trait-based approaches
-(Latent Trait Model, Allometric Trophic Network, Allometric Diet Breadth
-Model), see Table~\ref{tbl-models} for more details. All simulations
-were implemented in Julia (Bezanson et al., 2017) and analyses in R (R
-Core Team, 2024).
+We generated food webs using seven established generative models,
+spanning structural (Niche, Cascade, Random, MaxEnt) and trait-based
+approaches (Latent Trait Model, Allometric Trophic Network, Allometric
+Diet Breadth Model), see Table~\ref{tbl-models} for more details. All
+simulations were implemented in Julia (Bezanson et al., 2017) and
+analyses in R (R Core Team, 2024).
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2466}}
@@ -556,15 +574,11 @@ Differences in structure and dynamics can therefore be attributed
 directly to the generative model used to reconstruct trophic
 interactions.
 
-Networks were generated using a rejection-sampling procedure to enforce
-comparable emergent properties. A network was retained only if its
-realised basal fraction and connectance fell within the target ranges
-(0.1--0.3 and 0.05--0.3, respectively). For trait-based models, networks
-were accepted only when all three models successfully generated valid
-networks from the same species pool. We obtained 100 valid replicates
-per model, with an upper bound on sampling attempts to prevent
-non-termination. MaxEnt networks were constructed by sampling joint in-
-and out-degree distributions consistent with a target number of links,
+We obtained 100 replicate networks per model and initial richness (10,
+20, or 40 species), for 2,100 networks in total. Network generation did
+not reject networks based on their emergent basal fraction or
+connectance. MaxEnt networks were constructed by sampling joint in- and
+out-degree distributions consistent with a target number of links,
 followed by entropy-maximising rewiring under degree constraints. The
 Niche and Cascade networks were constructed using the target connectance
 and species richness.
@@ -587,7 +601,7 @@ we simulated each network using the bio-energetic food web dynamic model
 implemented in \texttt{EcologicalNetworksDynamics.jl} (Lajaaiti et al.,
 2025). A key feature of the bio-energetic model is the allometric
 scaling of metabolism, growth and foraging rates with body mass (Brose
-et al., 2006). For trait-based models (ATN, ADBM, LTN), species body
+et al., 2006). For trait-based models (ATN, ADBM, LTM), species body
 masses were taken from the generative networks and rescaled relative to
 the producer with the lowest body mass. For structural models (Niche,
 Cascade, MaxEnt, Random), which did not include body mass information,
@@ -682,16 +696,16 @@ post-dynamics positions in the five-dimensional PCA space. Trajectory
 length was calculated as the Euclidean distance between the two states,
 providing a measure of the magnitude of topological change. Mean
 trajectories were calculated for each network reconstruction model
-centroid to summarise their overall direction of change. Finally,
-convergence among network topologies was assessed by calculating each
-network's Euclidean distance to the global post-dynamics centroid before
-and after simulation, with positive reductions in distance indicating
-convergence towards a common realised network topology.
+centroid to summarise their overall direction of change. Convergence
+among network topologies was assessed by calculating each network's
+Euclidean distance to the global post-dynamics centroid before and after
+simulation, with positive reductions in distance indicating convergence
+towards a common realised network topology.
 
-\begin{quote}
-add a section here Phenotypic trajectory analysis of community dynamics
-and stability??
-\end{quote}
+Networks that failed to reach an equilibrium biomass were projected into
+the same pre-dynamics PCA space. Failed networks were visualised
+separately, and analyses of successful realised-network structure were
+restricted to networks whose final simulation reached equilibrium.
 
 \subsubsection{Structural equation model
 analysis}\label{structural-equation-model-analysis}
@@ -727,11 +741,11 @@ the residual variance of topological distance after accounting for
 richness and its total downstream effect on stability. The biomass,
 flux, and interaction contribution jointly propagated the residual
 variation in biomass diversity, flux Gini, and interaction-strength
-skewness. These three contributions sum to the full SEM
-(R\textsuperscript{2}), with (1-R\textsuperscript{2}) representing
-unexplained variation. This decomposition was performed separately for
-each stability response and generative model. For example, the fraction
-of resilience variance attributed to richness was calculated as
+skewness. These three contributions sum to the full SEM (\(R^2\)), with
+(\(1-R^2\)) representing unexplained variation. This decomposition was
+performed separately for each stability response and generative model.
+For example, the fraction of resilience variance attributed to richness
+was calculated as
 \(\frac{\tau_{S,Y}^{2}\operatorname{Var}(S)}{\operatorname{Var}(Y)}\),
 where \(S\) denotes richness, \(Y\) denotes the stability response, and
 \(\tau_{S,Y}\) is the total effect of richness on resilience, comprising
@@ -852,22 +866,12 @@ networks}
 
 \end{figure}%
 
-\begin{figure}[H]
-
-{\centering \pandocbounded{\includegraphics[keepaspectratio]{figures/multivariateDistance_aggregate.png}}
-
-}
-
-\caption{words}
-
-\end{figure}%
-
 \subsection{Structure-stability relationships varied despite structural
 convergence}\label{structure-stability-relationships-varied-despite-structural-convergence}
 
 Despite convergence in food web structure, relationships linking
 structure to stability varied among generative models
-(Figure~\ref{fig-SEM}). After accounting for richness, residual
+(Figure~\ref{fig-SEM} and S3). After accounting for richness, residual
 topological distance accounted for 0-7\% of total variation in
 resilience and 0-13\% in reactivity. Its contribution to reactivity was
 greatest in Niche (10\%) and Cascade (13\%). Residual variation in
@@ -976,14 +980,17 @@ substantially increase the probability of generating networks within
 this `feasible region' because their assembly rules embed ecological
 constraints absent from purely random topology (Dunne et al., 2002).
 
-Together, these results suggest that convergence in topology is not
-evidence that generative models are interchangeable. Instead, ecological
-dynamics compress a diverse set of initial architectures into a narrower
-subset of structures compatible with persistence. The important question
-therefore becomes whether this shared realised topology also produces
-shared ecological dynamics, or whether the assumptions embedded in the
-reconstruction framework continue to influence stability despite
-structural convergence.
+Together, these results suggest that ecological dynamics constrain the
+range of network architectures compatible with persistence, but do not
+necessarily render different generative models interchangeable.
+Extinction-driven pruning reduces structural differences among initially
+contrasting networks, producing a narrower region of realised topology
+space. However, this filtering may act primarily on the presence and
+arrangement of interactions, while leaving differences in the
+quantitative and energetic organisation of surviving communities intact.
+The key question is therefore not simply whether networks converge
+structurally, but whether this convergence is sufficient to erase the
+ecological consequences of their original construction.
 
 \subsection{Structural convergence does not imply dynamical
 equivalence}\label{structural-convergence-does-not-imply-dynamical-equivalence}
@@ -996,7 +1003,7 @@ were largely explained by realised species richness, and local dynamical
 properties, which remained strongly dependent on the original
 reconstruction framework (Figure~\ref{fig-SEM} and S2). Structural
 convergence therefore represents only one dimension of ecological
-similarity; the dynamical consequences of those structures retain a
+similarity and the dynamical consequences of those structures retain a
 signature of how the network was assembled.
 
 This distinction is most apparent when comparing network-level and local
@@ -1017,9 +1024,18 @@ strongly influenced by model identity even after accounting for realised
 richness. These metrics quantify how perturbations propagate through
 communities rather than simply whether communities persist, making them
 inherently sensitive to the organisation of interaction strengths within
-the Jacobian matrix (Neubert \& Caswell, 1997; Tang et al., 2014). Two
-networks with similar connectance, trophic structure, and species
-richness can therefore exhibit fundamentally different transient
+the Jacobian matrix (Neubert \& Caswell, 1997; Tang et al., 2014). This
+distinction suggests that ecological filtering may homogenise some
+emergent community-level properties without homogenising the underlying
+interaction structure that governs dynamical responses. Properties that
+depend primarily on the realised size and composition of the community
+may become relatively insensitive to the reconstruction framework,
+whereas responses to perturbation remain sensitive to the arrangement
+and magnitude of interspecific effects. Thus, the level at which
+ecological similarity is assessed determines whether differences among
+generative models appear to have been erased or retained. Suggesting
+that two networks with similar connectance, trophic structure, and
+species richness can therefore exhibit fundamentally different transient
 responses if the underlying energetic constraints that generated their
 interactions differ.
 
@@ -1100,7 +1116,14 @@ questions concerning transient dynamics, perturbation responses,
 resilience, or extinction cascades require reconstruction frameworks
 that preserve the biological constraints governing interaction strengths
 and energy flow (Delmas et al., 2017; Poisot et al., 2016; Schneider et
-al., 2016).
+al., 2016). This distinction implies that model selection should be
+guided not only by the ability of a framework to reproduce observed
+network properties, but also by the ecological information required to
+estimate the response of interest. A model that reproduces broad
+topological patterns may be sufficient for some community-level
+comparisons, but may be inadequate where predictions depend on
+interaction strengths, energetic constraints or the propagation of
+perturbations.
 
 More broadly, these findings support a shift in how food web
 reconstruction is interpreted. Rather than asking whether one generative
@@ -1128,52 +1151,51 @@ Food webs have long been viewed as a framework for linking community
 structure to ecosystem functioning, connecting patterns of species
 diversity and trophic interactions with the movement of energy and
 materials through ecological communities (Thompson et al., 2012).
-However, establishing how reliably food-web structure can predict
+However, establishing how reliably food web structure can predict
 ecosystem functioning remains a central challenge. In particular, binary
-representations of food-web structure describe who interacts with whom,
+representations of food web structure describe who interacts with whom,
 but do not necessarily capture the strength or functional consequences
 of those interactions. The importance of interaction strength for
 understanding population dynamics and community-level processes has been
 widely recognised, with the arrangement of strong and weak interactions
 often being as important as the presence or absence of links themselves
-(Berlow et al., 2004). Similarly, attempts to explicitly connect
-food-web structure to different ecological functions have shown that
+(Berlow et al., 2004). Similarly, attempts to explicitly connect food
+web structure to different ecological functions have shown that
 structures associated with resilience need not be those associated with
 energy throughput (Yen et al., 2016). Together, this literature
 highlights that there is no straightforward or universal mapping between
 network topology and ecosystem function.
 
-Our results add to this discussion by showing that the relationship
-between form and function is complicated not only by the distinction
-between binary links and quantitative interaction strengths, but also by
-the assumptions underlying food-web reconstruction. Despite convergence
-in realised topology, our models retained differences in biomass
+Our results extend this perspective by showing that the relationship
+between food web structure and ecosystem functioning is complicated not
+only by the distinction between binary topology and quantitative
+interaction strengths, but also by the assumptions underlying network
+reconstruction. Despite convergence in realised topology, networks
+generated using different frameworks retained differences in biomass
 distributions, energy fluxes and local stability. This suggests that
-structural similarity does not necessarily indicate that networks retain
-equivalent ecological information. In our comparison, different
-reconstruction frameworks encode different assumptions about the factors
-governing trophic interactions, including trophic ordering, organismal
-traits and energetic constraints, or network-level properties. These
-assumptions can become consequential when networks are used to predict
-ecosystem dynamics, even where their realised topologies appear similar.
+ecological dynamics can constrain the structural organisation of
+persistent communities without necessarily homogenising the biological
+and energetic processes governing their behaviour. Structural similarity
+therefore does not necessarily indicate that networks retain equivalent
+ecological information, particularly when they are used to predict
+responses to perturbation or ecosystem functioning.
 
-An important implication is that the structural properties most useful
+An important implication is that the usefulness of food web structure
 for predicting ecosystem behaviour may depend on the particular function
-or dynamical response being considered. Broad community properties may
-be captured reasonably well by relatively coarse descriptions of network
-structure, whereas predicting energy transfer or responses to
-perturbation may require information about biomass distributions,
-interaction strengths and the mechanisms governing feeding interactions.
-This distinction also emphasises that ecosystem functioning and
-stability should not be treated as interchangeable outcomes: a network
-structure that supports one property need not maximise or predict
-another (Yen et al., 2016). Thus, rather than asking whether food-web
-structure predicts function in general, a more productive question may
-be which aspects of structure, and which underlying ecological
-processes, are necessary to predict particular components of ecosystem
-functioning.
+or dynamical response being considered. Broad community-level properties
+may be captured reasonably well by relatively coarse descriptions of
+network structure, whereas predictions of energy transfer or responses
+to perturbation may be more sensitive to biomass distributions,
+interaction strengths and the biological mechanisms governing feeding
+interactions. Our results therefore suggest that model choice should be
+evaluated in relation to the ecological inference being made, rather
+than assuming that agreement in topology provides a general basis for
+predicting ecosystem functioning. Although our comparison does not
+establish which framework best predicts empirical ecosystem dynamics, it
+demonstrates that structural agreement alone is insufficient to
+guarantee equivalent dynamical predictions.
 
-Ultimately, our findings suggest that food-web models should be
+Ultimately, our findings suggest that food web models should be
 evaluated not only on their ability to reproduce observed network
 topology, but also on whether they retain the ecological information
 needed to predict the functional and dynamical properties of interest.
@@ -1186,16 +1208,19 @@ interactions and the biological mechanisms that shape them.
 \section{Conclusion}\label{conclusion}
 
 Our results demonstrate that ecological dynamics can drive food webs
-generated from contrasting reconstruction frameworks towards similar
-realised structures, even in the absence of rewiring. However, this
-structural convergence does not translate into convergence in all
-aspects of ecosystem dynamics. While some broad community and aggregate
-properties were associated primarily with realised species richness,
-local stability properties remained strongly dependent on the
-reconstruction framework. These findings highlight that similar food web
-structures can retain different dynamical properties, reflecting the
-ecological assumptions and information encoded in the models from which
-they originate.
+generated from contrasting reconstruction frameworks towards a shared
+region of realised topology through extinction-driven filtering.
+However, this structural convergence does not necessarily translate into
+equivalent ecological functioning or dynamical stability. Although some
+aggregate community properties become relatively insensitive to the
+original generative model, local stability and perturbation responses
+retain signatures of the assumptions embedded in network construction.
+These findings suggest that ecological dynamics constrain the structures
+compatible with persistence without necessarily erasing the ecological
+consequences of their assembly. Food-web reconstruction should therefore
+be evaluated not only by its ability to reproduce observed topology, but
+also by whether the biological assumptions and information it encodes
+are appropriate for predicting the ecological properties of interest.
 
 More broadly, our study highlights an important distinction between
 reproducing the form of ecological networks and capturing the processes

@@ -452,7 +452,7 @@ Network and local stability metrics across generative food web models. Points ar
 </figure>
 </div>
 <p><strong>Figure S2: Equilibrium richness explains more variation at network-level stability metrics</strong></p>
-<p>We used Type II ANOVA to assess the contribution of each predictor while controlling for the other. The magnitude of each association was quantified using partial eta-squared, which represents the proportion of effect-plus-residual variation attributable to a predictor after accounting for the other predictor.</p>
+<p>We compared persistence and the five equilibrium stability metrics across generative models: biomass Shannon diversity, flux Gini coefficient, interaction-strength skewness, resilience, and reactivity. For each metric, we fitted a linear model with generative model and equilibrium species richness as predictors. Type II ANOVA was used to evaluate the independent contribution of each predictor while controlling for the other. Partial eta-squared quantified the size of each predictor’s contribution, and estimated marginal means were adjusted to the mean equilibrium richness. Tukey-adjusted comparisons were used to identify differences among generative models.</p>
 <p>Equilibrium richness explained substantially more variation than generative food web models in network-level stability metrics, with the strongest contribution observed for Shannon diversity of biomasses, followed by the skewness of interaction strengths, species persistence and the Gini coefficient of consumption fluxes. In contrast, variation in resilience was influenced by both richness and model, with a larger contribution from model. Reactivity was explained primarily by generative food web models, with very little contribution from equilibrium richness.</p>
 <div id="fig-rel_contribution" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -461,6 +461,20 @@ Network and local stability metrics across generative food web models. Points ar
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rel_contribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Relative contributions of equilibrium species richness and generative food web models to variation in network and local stability metrics
+</figcaption>
+</figure>
+</div>
+<p><strong>Figure S3: Differences in multivariate structural space do not determine multivariate equilibrium</strong></p>
+<p>To examine whether multivariate topological differences corresponded to differences in equilibrium dynamics, we summarised realised topology and realised stability independently in five-dimensional principal component spaces. The topology space included the standardised network structural metrics, while the stability space included persistence and equilibrium biomass, flux, interaction-strength, resilience, and reactivity metrics. For each network, we calculated the Euclidean distance between its position and the global centroid of its corresponding multivariate space. Pearson correlations were then calculated separately within each reconstruction model to quantify the relationship between topological and stability distances.</p>
+<p>The association was not consistent across generative models. It was strongest for ATN and Random networks, intermediate for MaxEnt and Niche, and weak for Cascade, ADBM, and LTM. Thus, networks that were more structurally unusual relative to the common topology centroid were not consistently more unusual in multivariate equilibrium stability. In particular, convergence toward a similar realised topology did not imply convergence toward a single region of multivariate equilibrium dynamics.</p>
+<p>This distinction indicates that the relationship between network form and equilibrium stability depends on how the generative model encodes traits, body-size relationships, energetic constraints, and trophic structure. Structural distance alone is therefore not a reliable predictor of equilibrium distance, and network-level structural similarity should not be interpreted as functional or dynamical equivalence.</p>
+<div id="fig-multivariate-distance" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-multivariate-distance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../figures/multivariateDistance_aggregate.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Relationship between each network’s Euclidean distance from the global centroid in five-dimensional realised topology space and its distance from the global centroid in five-dimensional equilibrium-stability space. Panels show Pearson relationships for each generative model."><img src="../figures/multivariateDistance_aggregate.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-multivariate-distance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Relationship between each network’s Euclidean distance from the global centroid in five-dimensional realised topology space and its distance from the global centroid in five-dimensional equilibrium-stability space. Panels show Pearson relationships for each generative model.
 </figcaption>
 </figure>
 </div>
