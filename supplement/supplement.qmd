@@ -71,3 +71,6 @@ This distinction indicates that the relationship between network form and equili
 ![Relationship between each network's Euclidean distance from the global centroid in five-dimensional realised topology space and its distance from the global centroid in five-dimensional equilibrium-stability space. Panels show Pearson relationships for each generative model.](../figures/multivariateDistance_aggregate.png){#fig-multivariate-distance}
 
 # References {.unnumbered}
+
+::: {#refs}
+:::

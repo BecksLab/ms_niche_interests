@@ -6,4 +6,5 @@ format:
   pdf:
     toc: true
     number-sections: true
+    fig-pos: H
     csl: https://www.zotero.org/styles/methods-in-ecology-and-evolution
